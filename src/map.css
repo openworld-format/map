@@ -1,0 +1,38 @@
+/* OpenWorld Map: the ground of a plan, and the cursor while it is moved by hand. Put class "owm"
+   on an element that holds plans; the colours can be set again on it. */
+.owm {
+  --c-shallow: #b9dcf5; --c-deep: #3b7dc4; --c-road: #d8c3a0;
+  --c-hatch: color-mix(in srgb, #7a5c3a 70%, transparent); --c-cross: color-mix(in srgb, #3b2f25 80%, transparent);
+  --c-cross-bg: color-mix(in srgb, currentColor 30%, transparent); --c-hatch-bg: none;
+  --g-grassland: #9cc96f; --g-farmland: #d3cf7a; --g-heath: #a8935e; --g-scrub: #8a9c5c; --g-forest: #4f8a45; --g-hills: #c9b083;
+  --g-mountains: #9a8b7e; --g-marsh: #86a596; --g-desert: #e3cf98; --g-snow: #eef1f4; --g-water: #7fb6de; --g-paved: #bdb8ae;
+}
+@media (prefers-color-scheme: dark) {
+  .owm {
+    --c-shallow: #5b93c4; --c-deep: #1c3f80; --c-road: #6e5a3e;
+    --c-hatch: color-mix(in srgb, #d9b88a 60%, transparent); --c-cross: color-mix(in srgb, #d8c8b0 70%, transparent);
+    --g-grassland: #4d7a34; --g-farmland: #75712f; --g-heath: #6b5b36; --g-scrub: #55632f; --g-forest: #2b5a31; --g-hills: #7d6844;
+    --g-mountains: #6b6058; --g-marsh: #48625a; --g-desert: #8c7a4c; --g-snow: #c9ced6; --g-water: #2f6596; --g-paved: #55524d;
+  }
+}
+/* terrain (SPEC §8.8) */
+.owm .c-t { stroke: none; pointer-events: none; }
+.owm .c-t-shallow-water { fill: var(--c-shallow); }
+.owm .c-t-deep-water { fill: var(--c-deep); }
+.owm .c-t-difficult { fill: var(--owm-hatch, url(#owm-hatch)); }
+.owm .c-t-road { fill: var(--c-road); }
+.owm .c-t-impassable { fill: var(--owm-cross, url(#owm-cross)); }
+/* ground (SPEC §7.6): a wash of colour over the floor */
+.owm .c-g { stroke: none; pointer-events: none; fill-opacity: .5; }
+.owm .c-g-grassland { fill: var(--g-grassland); } .owm .c-g-farmland { fill: var(--g-farmland); } .owm .c-g-heath { fill: var(--g-heath); }
+.owm .c-g-scrub { fill: var(--g-scrub); } .owm .c-g-forest { fill: var(--g-forest); } .owm .c-g-hills { fill: var(--g-hills); }
+.owm .c-g-mountains { fill: var(--g-mountains); } .owm .c-g-marsh { fill: var(--g-marsh); } .owm .c-g-desert { fill: var(--g-desert); }
+.owm .c-g-snow { fill: var(--g-snow); } .owm .c-g-water { fill: var(--g-water); } .owm .c-g-paved { fill: var(--g-paved); }
+/* a kind the world declares with a colour of its own (OWF 0.11) */
+.owm .c-g-own { fill-opacity: .55; }
+.owm .hatch-bg { fill: var(--c-hatch-bg); }
+.owm .hatch-line { stroke: var(--c-hatch); stroke-width: .9; }
+.owm .cross-bg { fill: var(--c-cross-bg); }
+.owm .cross-line { stroke: var(--c-cross); stroke-width: .7; }
+/* moved by hand */
+.owm .panning, .owm.panning { cursor: grabbing; user-select: none; }

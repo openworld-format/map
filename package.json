@@ -1,0 +1,44 @@
+{
+  "name": "openworld-map",
+  "version": "0.1.0",
+  "description": "The map layer shared by the OpenWorld viewer and editor: pan, zoom and pinch a plan by hand, and draw its ground by kind.",
+  "license": "MIT",
+  "author": "Gavrilo Bozovic",
+  "homepage": "https://openworld.observer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openworld-format/map.git"
+  },
+  "bugs": "https://github.com/openworld-format/map/issues",
+  "keywords": [
+    "openworld-format",
+    "owf",
+    "ttrpg",
+    "hexmap",
+    "floor-plan",
+    "svg",
+    "pan-zoom"
+  ],
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./css": "./src/map.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
